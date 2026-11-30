@@ -1,0 +1,89 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { site, waLink } from '../data/site';
+
+const wa = waLink('Halo kelarsemua.id, saya mau tanya soal syarat dan ketentuan.');
+---
+
+<LegalLayout
+  title="Syarat & Ketentuan | kelarsemua.id"
+  description="Syarat dan ketentuan layanan kelarsemua.id untuk jasa ketik dan tugas, desain, coding dan web, serta jasa suruh Cirebon."
+>
+  <h1>Syarat &amp; Ketentuan</h1>
+  <p class="lead">
+    Dengan memakai layanan kelarsemua.id, kamu dianggap sudah membaca dan menyetujui ketentuan di
+    halaman ini.
+  </p>
+  <p class="updated">Terakhir diperbarui: 22 Oktober 2026</p>
+
+  <h2>Layanan</h2>
+  <p>
+    kelarsemua.id menyediakan jasa ketik dan tugas, jasa desain, jasa coding dan pembuatan web, serta
+    jasa suruh untuk area Cirebon dan sekitarnya.
+  </p>
+
+  <h2>Pesanan dan estimasi</h2>
+  <p>
+    Setiap pesanan dimulai dari brief. Kami memberi estimasi harga dan waktu berdasarkan brief
+    tersebut. Pengerjaan dimulai setelah kamu menyetujui estimasi dan ruang lingkup pekerjaan.
+  </p>
+
+  <h2>Fast track</h2>
+  <p>
+    Layanan fast track tersedia selama slot masih ada. Ketersediaan dan tenggat dikonfirmasi sebelum
+    pesanan dimulai.
+  </p>
+
+  <h2>Konsultasi</h2>
+  <p>Konsultasi tidak dikenakan biaya dan tidak mewajibkan kamu langsung memesan.</p>
+
+  <h2>Harga dan pembayaran</h2>
+  <p>
+    Rincian biaya mengikuti kesepakatan saat konfirmasi pesanan. Metode dan waktu pembayaran dibahas
+    pada tahap yang sama.
+  </p>
+
+  <h2>Tanggung jawab kamu</h2>
+  <ul>
+    <li>Memberikan brief, materi, dan informasi yang akurat.</li>
+    <li>Memastikan materi yang dikirim boleh digunakan.</li>
+    <li>Menggunakan hasil pekerjaan secara bertanggung jawab.</li>
+  </ul>
+
+  <h2>Perubahan dan pembatalan</h2>
+  <p>
+    Perubahan brief atau pembatalan dibahas per pesanan. Kalau pekerjaan sudah berjalan, biaya untuk
+    bagian yang sudah dikerjakan dapat diperhitungkan.
+  </p>
+
+  <h2>Hasil pekerjaan</h2>
+  <p>
+    Hasil diserahkan sesuai brief dan kesepakatan. Kalau ada pertanyaan soal hasil yang diterima,
+    hubungi kami lewat kontak di bawah.
+  </p>
+
+  <h2>Kerahasiaan</h2>
+  <p>
+    Brief, file, dan hasil pekerjaan tidak dibagikan ke pihak lain tanpa izin, kecuali diperlukan
+    untuk menyelesaikan pesanan atau diwajibkan hukum. Kami juga tidak menampilkan hasil pekerjaanmu
+    sebagai portofolio tanpa izin.
+  </p>
+
+  <h2>Keterbatasan</h2>
+  <p>
+    Kami berusaha menyelesaikan pekerjaan sesuai kesepakatan. Perubahan brief, keterlambatan materi,
+    atau kendala teknis di luar kendali kami dapat memengaruhi waktu penyelesaian.
+  </p>
+
+  <h2>Perubahan ketentuan</h2>
+  <p>
+    Ketentuan ini dapat diperbarui. Versi terbaru selalu ada di halaman ini dengan tanggal pembaruan
+    di atas.
+  </p>
+
+  <h2>Kontak</h2>
+  <p>
+    WhatsApp: <a href={wa} target="_blank" rel="noopener noreferrer">{site.whatsappDisplay}</a><br />
+    Email: <a href={`mailto:${site.email}`}>{site.email}</a>
+  </p>
+</LegalLayout>

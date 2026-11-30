@@ -1,0 +1,89 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <Header />
+  <main id="main" class="bg-surface">
+    <div class="mx-auto max-w-3xl px-5 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 text-[13px] font-semibold text-muted transition-colors hover:text-forest"
+      >
+        <Icon name="arrow-left" size={15} />
+        Kembali ke beranda
+      </a>
+      <article class="legal mt-8">
+        <slot />
+      </article>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style is:global>
+  .legal h1 {
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #17211b;
+  }
+
+  .legal .lead {
+    margin-top: 1rem;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #3e4a42;
+  }
+
+  .legal .updated {
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    color: #5a675d;
+  }
+
+  .legal h2 {
+    margin-top: 2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #17211b;
+  }
+
+  .legal p {
+    margin-top: 0.75rem;
+    font-size: 0.925rem;
+    line-height: 1.75;
+    color: #5a675d;
+  }
+
+  .legal ul {
+    margin-top: 0.75rem;
+    padding-left: 1.1rem;
+    list-style: disc;
+  }
+
+  .legal li {
+    margin-top: 0.35rem;
+    font-size: 0.925rem;
+    line-height: 1.7;
+    color: #5a675d;
+  }
+
+  .legal a {
+    color: #12463c;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

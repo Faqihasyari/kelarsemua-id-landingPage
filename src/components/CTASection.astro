@@ -1,0 +1,55 @@
+---
+import Icon from './Icon.astro';
+import { waLink } from '../data/site';
+
+const cta = waLink('Halo kelarsemua.id, saya mau serahin urusan saya. Ini detailnya:');
+---
+
+<section class="bg-paper px-5 py-20 sm:px-6 lg:px-8 lg:py-28">
+  <div
+    class="relative mx-auto max-w-container overflow-hidden rounded-panel bg-forest-deep px-6 py-14 text-center lg:py-20"
+  >
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(185,118,31,0.35),transparent_65%)]"
+    >
+    </div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(191,227,198,0.16),transparent_65%)]"
+    >
+    </div>
+
+    <div class="relative">
+      <span
+        class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-[#BFE3C6]"
+      >
+        <Icon name="leaf" size={21} />
+      </span>
+
+      <h2 class="mx-auto mt-5 max-w-3xl text-h2 font-extrabold text-white">
+        Udah cape pusing sendirian?
+        <span class="mt-1 block font-serif font-medium italic tracking-[-0.02em] text-[#BFE3C6]">
+          Serahin sekarang, istirahat sekarang.
+        </span>
+      </h2>
+
+      <p class="mx-auto mt-4 max-w-xl text-[14px] leading-relaxed text-[#D7E5DA] sm:text-[15px]">
+        Mulai dari konsultasi gratis. Ceritakan kebutuhan dan deadline kamu, kami bantu cari solusi
+        yang paling masuk akal.
+      </p>
+
+      <a
+        href={cta}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-btn bg-surface px-6 text-sm font-semibold text-forest transition-colors hover:bg-white"
+      >
+        <Icon name="whatsapp" size={18} />
+        Chat WhatsApp sekarang
+      </a>
+
+      <p class="mt-3 text-[11px] text-[#A9C4B1]">Konsultasi awal gratis, tanpa kewajiban memesan.</p>
+    </div>
+  </div>
+</section>

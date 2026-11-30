@@ -1,0 +1,152 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav, waLink } from '../data/site';
+
+const cta = waLink('Halo kelarsemua.id, saya mau konsultasi dulu.');
+---
+<header id="site-header" class="sticky top-0 z-50 border-b border-line bg-surface">
+  <div
+    class="mx-auto flex h-[72px] max-w-container items-center justify-between gap-4 px-5 sm:px-6 lg:px-8"
+  >
+    <a href="/" class="shrink-0" aria-label="kelarsemua.id, kembali ke beranda">
+      <Logo />
+    </a>
+
+    <nav class="hidden items-center gap-7 lg:flex" aria-label="Navigasi utama">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            class="text-[14px] font-medium text-muted transition-colors hover:text-forest"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={cta}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden h-11 items-center gap-2 rounded-btn bg-forest px-4 text-[13px] font-semibold text-white transition-colors hover:bg-forest-deep sm:inline-flex lg:px-5"
+      >
+        <Icon name="whatsapp" size={16} />
+        Konsultasi sekarang
+      </a>
+
+      <a
+        href={cta}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-btn bg-forest text-white sm:hidden"
+        aria-label="Chat WhatsApp"
+      >
+        <Icon name="whatsapp" size={20} />
+      </a>
+
+      <button
+        id="menu-button"
+        type="button"
+        class="inline-flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-btn border border-line text-ink lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Buka menu"
+      >
+        <span class="menu-bar bar-1 block h-0.5 w-5 rounded-full bg-current"></span>
+        <span class="menu-bar bar-2 block h-0.5 w-5 rounded-full bg-current"></span>
+        <span class="menu-bar bar-3 block h-0.5 w-5 rounded-full bg-current"></span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="absolute left-0 right-0 top-full z-50 hidden max-h-[calc(100vh-72px)] overflow-y-auto border-b border-line bg-surface shadow-lift lg:hidden"
+  >
+    <nav
+      class="mx-auto flex max-w-container flex-col px-5 py-3 sm:px-6"
+      aria-label="Navigasi mobile"
+    >
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            class="flex min-h-[48px] items-center border-b border-line text-[15px] font-medium text-ink last:border-0"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href={cta}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-3 inline-flex h-11 items-center justify-center gap-2 rounded-btn bg-forest px-4 text-sm font-semibold text-white"
+      >
+        <Icon name="whatsapp" size={18} />
+        Konsultasi via WhatsApp
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const button = document.getElementById('menu-button');
+  const menu = document.getElementById('mobile-menu');
+  let open = false;
+
+  function setOpen(next: boolean) {
+    open = next;
+    if (!button || !menu) return;
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+    button.classList.toggle('is-open', open);
+    menu.classList.toggle('hidden', !open);
+  }
+
+  button?.addEventListener('click', () => setOpen(!open));
+
+  menu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!open || !header) return;
+    if (!header.contains(event.target as Node)) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && open) {
+      setOpen(false);
+      button?.focus();
+    }
+  });
+
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+    if (event.matches) setOpen(false);
+  });
+</script>
+
+<style>
+  .menu-bar {
+    transition:
+      transform 180ms ease,
+      opacity 180ms ease;
+  }
+
+  .is-open .bar-1 {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .is-open .bar-2 {
+    opacity: 0;
+  }
+
+  .is-open .bar-3 {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+</style>

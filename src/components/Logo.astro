@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import mark from '../assets/brand/logo-mark.png';
+
+export interface Props {
+  size?: 'sm' | 'md';
+}
+
+const { size = 'md' } = Astro.props;
+
+const tile = size === 'sm' ? 'h-9 w-9' : 'h-10 w-10';
+const markW = size === 'sm' ? 26 : 30;
+const markH = size === 'sm' ? 23 : 27;
+const wordmark = size === 'sm' ? 'text-[17px]' : 'text-[19px]';
+---
+<span class="inline-flex items-center gap-2.5">
+  <span
+    class={`${tile} flex shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-line bg-white`}
+  >
+    <Image
+      src={mark}
+      alt=""
+      width={markW}
+      height={markH}
+      densities={[1, 2, 3]}
+      loading="eager"
+      decoding="async"
+      class="h-auto w-auto"
+    />
+  </span>
+  <span class={`font-sans font-extrabold tracking-[-0.035em] text-forest ${wordmark}`}>
+    kelarsemua<span class="text-amber">.id</span>
+  </span>
+</span>

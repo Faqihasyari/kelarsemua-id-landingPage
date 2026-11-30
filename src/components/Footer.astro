@@ -1,0 +1,98 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav, site, waLink } from '../data/site';
+
+const year = new Date().getFullYear();
+const cta = waLink('Halo kelarsemua.id, saya mau tanya-tanya dulu.');
+---
+
+<footer class="border-t border-line bg-[#FCFAF4]">
+  <div class="mx-auto max-w-container px-5 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+      <div class="sm:col-span-2 lg:col-span-5">
+        <a href="/" class="inline-block" aria-label="kelarsemua.id, kembali ke beranda">
+          <Logo />
+        </a>
+        <p class="mt-5 max-w-sm text-[13px] leading-relaxed text-muted">
+          Biar kamu fokus istirahat, urusan lain kelar semua. Jasa ketik dan tugas, desain, web,
+          coding, serta jasa suruh area Cirebon.
+        </p>
+        <span
+          class="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-[11px] font-medium text-forest"
+        >
+          <Icon name="pin" size={13} />
+          {site.area}
+        </span>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h3 class="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
+          Navigasi cepat
+        </h3>
+        <ul class="mt-4 flex flex-col gap-2.5">
+          {
+            nav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="text-[13px] font-medium text-ink transition-colors hover:text-forest"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="lg:col-span-4">
+        <h3 class="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
+          Kontak resmi
+        </h3>
+        <p class="mt-4 flex items-center gap-2 text-[13px] text-muted">
+          <Icon name="clock" size={15} class="text-forest" />
+          Buka setiap hari, {site.hours}
+        </p>
+        <a
+          href={cta}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-btn bg-forest px-4 text-[13px] font-semibold text-white transition-colors hover:bg-forest-deep"
+        >
+          <Icon name="whatsapp" size={16} />
+          Chat WhatsApp
+        </a>
+        <a
+          href={`mailto:${site.email}`}
+          class="mt-3 flex items-center gap-2 rounded-btn border border-line bg-surface px-4 py-3 text-[13px] font-medium text-forest transition-colors hover:border-forest/30"
+        >
+          <Icon name="mail" size={16} />
+          {site.email}
+        </a>
+      </div>
+    </div>
+
+    <div
+      class="mt-10 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p class="text-[11px] text-muted">
+        &copy; {year} kelarsemua.id. Semua hak dilindungi.
+      </p>
+      <div class="flex items-center gap-5">
+        <a
+          href="/kebijakan-privasi/"
+          class="text-[11px] font-medium text-muted transition-colors hover:text-forest"
+        >
+          Kebijakan Privasi
+        </a>
+        <a
+          href="/syarat-ketentuan/"
+          class="text-[11px] font-medium text-muted transition-colors hover:text-forest"
+        >
+          Syarat &amp; Ketentuan
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

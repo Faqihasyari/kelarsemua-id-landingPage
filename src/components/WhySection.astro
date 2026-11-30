@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+import { benefits } from '../data/site';
+
+const toneBg: Record<string, string> = {
+  blush: 'bg-blush',
+  peach: 'bg-peach',
+  mist: 'bg-mist',
+};
+---
+
+<section id="kenapa-kami" class="bg-paper py-20 lg:py-28">
+  <div class="mx-auto max-w-container px-5 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-amber-ink">
+        Kamu gak harus tanggung semuanya sendiri
+      </p>
+      <h2 class="mt-4 text-h2 font-extrabold text-ink">
+        Kenapa <span class="font-serif font-medium italic text-forest">kelarsemua.id</span> ada?
+      </h2>
+      <p class="mt-4 text-[15px] leading-relaxed text-muted">
+        Tiga hal ini yang paling sering bikin waktu dan tenaga habis. Kami bantu ambil alih
+        sebagian, supaya kamu bisa fokus ke hal yang lebih penting.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-4 md:grid-cols-3 md:gap-5">
+      {
+        benefits.map((item) => (
+          <article
+            class={`flex flex-col rounded-card border border-line p-7 ${
+              item.tint ? 'bg-hero' : 'bg-surface'
+            }`}
+          >
+            <span
+              class={`flex h-11 w-11 items-center justify-center rounded-tile ${toneBg[item.tone]}`}
+              style={`color:${item.iconColor}`}
+            >
+              <Icon name={item.icon} size={21} />
+            </span>
+            <h3 class="mt-5 text-[20px] font-bold leading-snug tracking-[-0.02em] text-ink">
+              {item.title}
+            </h3>
+            <p class="mt-3 text-[14px] leading-relaxed text-muted">{item.body}</p>
+            <div class="mt-auto flex items-center gap-2 border-t border-line pt-5 text-[12px] font-semibold text-forest">
+              <Icon name={item.noteIcon} size={15} class="shrink-0" />
+              {item.note}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

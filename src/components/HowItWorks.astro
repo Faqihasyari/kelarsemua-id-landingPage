@@ -1,0 +1,34 @@
+---
+import { steps } from '../data/site';
+---
+
+<section id="cara-kerja" class="bg-paper py-20 lg:py-28">
+  <div class="mx-auto max-w-container px-5 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-amber-ink">
+        Simpel &amp; anti ribet
+      </p>
+      <h2 class="mt-4 text-h2 font-extrabold text-ink">
+        Cara kerja <span class="font-serif font-medium italic text-forest">kelarsemua.id</span>
+      </h2>
+      <p class="mt-4 text-[15px] leading-relaxed text-muted">
+        Tiga langkah santai, tanpa proses berbelit.
+      </p>
+    </div>
+
+    <ol class="mt-10 grid gap-4 md:grid-cols-3 md:gap-5">
+      {
+        steps.map((step) => (
+          <li class="rounded-card border border-line bg-surface p-7 shadow-card">
+            <div class="h-0.5 w-8 bg-amber" />
+            <span class="mt-5 block font-serif text-[42px] font-medium leading-none text-forest">
+              {step.number}
+            </span>
+            <h3 class="mt-4 text-[19px] font-bold tracking-[-0.01em] text-ink">{step.title}</h3>
+            <p class="mt-2 text-[13px] leading-relaxed text-muted">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

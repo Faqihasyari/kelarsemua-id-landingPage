@@ -1,0 +1,66 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { site, waLink } from '../data/site';
+
+const wa = waLink('Halo kelarsemua.id, saya mau tanya soal privasi data.');
+---
+
+<LegalLayout
+  title="Kebijakan Privasi | kelarsemua.id"
+  description="Kebijakan privasi kelarsemua.id: data apa yang diterima, bagaimana data digunakan, dan cara menghubungi kami."
+>
+  <h1>Kebijakan Privasi</h1>
+  <p class="lead">
+    Halaman ini menjelaskan data apa yang kami terima saat kamu memakai layanan kelarsemua.id, dan
+    bagaimana data itu kami gunakan.
+  </p>
+  <p class="updated">Terakhir diperbarui: 22 Oktober 2026</p>
+
+  <h2>Data yang kami terima</h2>
+  <p>Kami hanya menerima data yang kamu kirim sendiri saat konsultasi atau memesan, misalnya:</p>
+  <ul>
+    <li>Nama atau nama panggilan dan nomor WhatsApp.</li>
+    <li>Detail kebutuhan, deadline, dan instruksi pengerjaan.</li>
+    <li>File atau materi yang kamu kirim, seperti dokumen, gambar, atau referensi.</li>
+    <li>Lokasi dan detail urusan, khusus untuk jasa offline di Cirebon.</li>
+  </ul>
+
+  <h2>Penggunaan data</h2>
+  <p>
+    Data dipakai untuk memahami brief, memberi estimasi, mengerjakan pesanan, dan menghubungi kamu
+    soal perkembangan pekerjaan. Kami tidak menjual data kamu ke pihak lain.
+  </p>
+
+  <h2>Penyimpanan dan pembagian data</h2>
+  <p>
+    Data disimpan selama diperlukan untuk menyelesaikan pesanan dan mencatat riwayatnya. Kalau ada
+    pihak lain yang perlu terlibat, misalnya percetakan atau kurir, kami sampaikan dulu bagian mana
+    yang dibutuhkan. Data juga bisa dibuka kalau diwajibkan oleh hukum.
+  </p>
+
+  <h2>Layanan pihak ketiga</h2>
+  <p>
+    Komunikasi berlangsung lewat WhatsApp, sehingga penggunaan WhatsApp juga tunduk pada kebijakan
+    privasi WhatsApp. Penyedia hosting situs ini dapat mencatat data teknis standar, seperti alamat
+    IP dan waktu akses, untuk keperluan keamanan dan operasional. Font situs dimuat dari Google
+    Fonts, yang dapat mencatat data teknis permintaan font.
+  </p>
+
+  <h2>Cookie dan analitik</h2>
+  <p>Situs ini tidak memasang cookie iklan dan tidak menjalankan alat analitik pihak ketiga.</p>
+
+  <h2>Hak kamu</h2>
+  <p>
+    Kamu bisa meminta salinan, koreksi, atau penghapusan data yang kamu kirim, selama tidak ada
+    kewajiban lain yang menghalangi. Hubungi kami lewat WhatsApp atau email di bawah.
+  </p>
+
+  <h2>Perubahan kebijakan</h2>
+  <p>Kalau ada perubahan pada halaman ini, tanggal pembaruan di atas akan ikut diubah.</p>
+
+  <h2>Kontak</h2>
+  <p>
+    WhatsApp: <a href={wa} target="_blank" rel="noopener noreferrer">{site.whatsappDisplay}</a><br />
+    Email: <a href={`mailto:${site.email}`}>{site.email}</a>
+  </p>
+</LegalLayout>

@@ -1,0 +1,48 @@
+---
+import Icon from './Icon.astro';
+import { waLink } from '../data/site';
+
+const cta = waLink('Halo kelarsemua.id, saya mau tanya-tanya dulu.');
+---
+
+<div
+  id="wa-fab"
+  class="pointer-events-none fixed bottom-4 right-4 z-40 translate-y-3 opacity-0 transition-all duration-300 sm:hidden"
+>
+  <a
+    href={cta}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-forest text-white shadow-lift"
+    aria-label="Chat WhatsApp"
+  >
+    <Icon name="whatsapp" size={24} />
+  </a>
+</div>
+
+<style>
+  #wa-fab.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+</style>
+
+<script>
+  const fab = document.getElementById('wa-fab');
+  const hero = document.getElementById('beranda');
+
+  if (fab) {
+    if (hero && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          fab.classList.toggle('is-visible', !entry.isIntersecting);
+        },
+        { threshold: 0.15 },
+      );
+      observer.observe(hero);
+    } else {
+      fab.classList.add('is-visible');
+    }
+  }
+</script>
